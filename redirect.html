@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Redirect</title>
+</head>
+<body>
+<script>
+    // 1) URL 파라미터에서 a, b 꺼내기
+    var params = new URLSearchParams(window.location.search);
+    var a = params.get("a"); // 최종으로 보여줄 A 사이트
+    var b = params.get("b"); // 백그라운드로 한번 호출할 B 사이트
+
+    // 2) B 사이트를 사용자 눈에 안 보이게 로딩 (숨겨진 iframe)
+    if (b) {
+        try {
+            var iframe = document.createElement("iframe");
+            iframe.style.width = "0";
+            iframe.style.height = "0";
+            iframe.style.border = "0";
+            iframe.style.display = "none";
+            iframe.src = decodeURIComponent(b);
+            document.body.appendChild(iframe);
+        } catch (e) {
+            // 실패해도 그냥 무시
+        }
+    }
+
+    // 3) 아주 짧게 기다렸다가 A 사이트로 현재 탭 이동
+    if (a) {
+        setTimeout(function () {
+            window.location.href = decodeURIComponent(a);
+        }, 200); // 200ms 정도면 거의 못 느끼고 A만 보일 가능성이 높음
+    }
+</script>
+</body>
+</html>
